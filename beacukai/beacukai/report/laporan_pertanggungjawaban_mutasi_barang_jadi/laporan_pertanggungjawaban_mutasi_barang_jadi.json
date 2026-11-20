@@ -15,7 +15,7 @@
  "name": "LAPORAN PERTANGGUNGJAWABAN MUTASI BARANG JADI",
  "owner": "Administrator",
  "prepared_report": 0,
- "ref_doctype": "Header",
+ "ref_doctype": "Dokumen Pabean",
  "report_name": "LAPORAN PERTANGGUNGJAWABAN MUTASI BARANG JADI",
  "report_type": "Script Report",
  "roles": [

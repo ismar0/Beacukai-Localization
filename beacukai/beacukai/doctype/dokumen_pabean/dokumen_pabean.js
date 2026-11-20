@@ -155,6 +155,37 @@ function set_vendor_doctype(frm) {
     frm.fields_dict["table_bdwa"].grid.refresh();
 }
 
+function set_tujuan_pengiriman_query(frm) {
+    frm.set_query("tujuan_pengiriman", function () {
+        if (!frm.doc.bctype) {
+            return {
+                filters: {
+                    kode_dokumen: ["in", []]
+                }
+            };
+        }
+
+        return {
+            filters: {
+                kode_dokumen: frm.doc.bctype
+            }
+        };
+    });
+}
+
+frappe.ui.form.on("Dokumen Pabean", {
+    refresh(frm) {
+        set_tujuan_pengiriman_query(frm);
+    },
+
+    bctype(frm) {
+        set_tujuan_pengiriman_query(frm);
+
+        // Kosongkan pilihan lama agar tidak terbawa ke BC Type berbeda
+        frm.set_value("tujuan_pengiriman", "");
+    }
+});
+
 frappe.ui.form.on('Entitas', {
     form_render: function (frm, cdt, cdn) {
         // Saat baris entitas dirender, set link_doctype

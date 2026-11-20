@@ -52,7 +52,7 @@ def execute(filters=None):
 		c.item_name,
 		c.qty,
 		c.uom
-		FROM tabHeader a 
+		FROM `tabDokumen Pabean` a 
 		INNER JOIN `tabDelivery Note` b ON b.custom_beacukai_document = a.name
 		INNER JOIN `tabDelivery Note Item` c ON c.parent = b.name
         {conditions_query}

@@ -15,7 +15,7 @@
  "name": "LAPORAN PEMASUKAN BARANG  PER DOKUMEN PABEAN",
  "owner": "Administrator",
  "prepared_report": 0,
- "ref_doctype": "Header",
+ "ref_doctype": "Dokumen Pabean",
  "report_name": "LAPORAN PEMASUKAN BARANG  PER DOKUMEN PABEAN",
  "report_type": "Script Report",
  "roles": [

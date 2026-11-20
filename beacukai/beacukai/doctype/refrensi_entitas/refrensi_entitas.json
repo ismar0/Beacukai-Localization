@@ -53,5 +53,6 @@
  "sort_order": "DESC",
  "states": [],
  "title_field": "nama_entitas",
- "track_changes": 1
+ "track_changes": 1,
+ "allow_import": 1
 }

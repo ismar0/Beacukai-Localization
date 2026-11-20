@@ -16,7 +16,8 @@
   "nilai_fasilitas",
   "nilai_sudah_di_lunasi",
   "kode_satuan",
-  "jumlah_satuan"
+  "jumlah_satuan",
+  "seri_barang"
  ],
  "fields": [
   {
@@ -101,6 +102,12 @@
    "fieldtype": "Float",
    "label": "Jumlah Satuan",
    "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seri_barang",
+   "fieldtype": "Int",
+   "label": "Seri Barang",
    "read_only": 1
   }
  ],

@@ -1,368 +1,375 @@
 {
- "actions": [],
- "creation": "2025-02-28 13:06:50.688350",
- "doctype": "DocType",
- "engine": "InnoDB",
- "field_order": [
-  "header_tab",
-  "bctype",
-  "column_break_aidn",
-  "nomor_daftar",
-  "column_break_xrab",
-  "tanggal_daftar",
-  "section_break_djqo",
-  "pengajuan",
-  "nomor_aju",
-  "tanggal_aju",
-  "column_break_wzdr",
-  "kantor_pabean_head",
-  "kantor_pabean",
-  "column_break_ngvp",
-  "keterangan_lain",
-  "jenis_tpb",
-  "tujuan_pengiriman",
-  "entitas_tab",
-  "table_bdwa",
-  "dokumen",
-  "table_dmyp",
-  "pengangkut_tab",
-  "table_qdlt",
-  "kemasan_dan_peti_kemas_tab",
-  "kemasan_column",
-  "table_tmah",
-  "column_break_twbd",
-  "table_zjrd",
-  "transaksi_tab",
-  "harga_column",
-  "harga_penyerahan",
-  "nilai_jasa",
-  "uang_muka",
-  "biaya_pengurang",
-  "berat_column",
-  "volume",
-  "bruto",
-  "netto",
-  "barang_tab",
-  "table_wpnz",
-  "pungutan_tab",
-  "table_vguu",
-  "pernyataan_tab",
-  "section_break_lefs",
-  "tempat_dan_tanggal_column",
-  "kota_pernyataan",
-  "tanggal_pernyataan",
-  "nama_column",
-  "nama_pernyataan",
-  "jabatan_pernytaan",
-  "section_break_dwug",
-  "setuju"
- ],
- "fields": [
-  {
-   "fieldname": "bctype",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "BC Type",
-   "options": "20\n23\n25\n261\n262\n27\n27IN\n30\n33\n40\n41",
-   "reqd": 1
-  },
-  {
-   "fieldname": "section_break_djqo",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "nomor_aju",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Nomor Aju"
-  },
-  {
-   "default": "Today",
-   "fieldname": "tanggal_aju",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Tanggal Aju",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "column_break_wzdr",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "nomor_daftar",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Nomor Daftar"
-  },
-  {
-   "fieldname": "tanggal_daftar",
-   "fieldtype": "Date",
-   "label": "Tanggal Daftar"
-  },
-  {
-   "fieldname": "header_tab",
-   "fieldtype": "Tab Break",
-   "label": "Header"
-  },
-  {
-   "fieldname": "column_break_aidn",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "column_break_xrab",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "pengajuan",
-   "fieldtype": "Heading",
-   "label": "Pengajuan"
-  },
-  {
-   "fieldname": "kantor_pabean_head",
-   "fieldtype": "Heading",
-   "label": "Kantor Pabean"
-  },
-  {
-   "fieldname": "kantor_pabean",
-   "fieldtype": "Link",
-   "label": "Kantor Pabean",
-   "options": "Refrensi Kantor Pabean"
-  },
-  {
-   "fieldname": "column_break_ngvp",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "keterangan_lain",
-   "fieldtype": "Heading",
-   "label": "Keterangan Lain"
-  },
-  {
-   "fieldname": "jenis_tpb",
-   "fieldtype": "Link",
-   "label": "Jenis TPB",
-   "options": "Jenis TPB"
-  },
-  {
-   "fieldname": "tujuan_pengiriman",
-   "fieldtype": "Link",
-   "label": "Tujuan Pengiriman",
-   "options": "Refrensi Tujuan Pengiriman"
-  },
-  {
-   "fieldname": "table_dmyp",
-   "fieldtype": "Table",
-   "options": "Dokumen"
-  },
-  {
-   "fieldname": "dokumen",
-   "fieldtype": "Tab Break",
-   "label": "Dokumen"
-  },
-  {
-   "fieldname": "entitas_tab",
-   "fieldtype": "Tab Break",
-   "label": "Entitas"
-  },
-  {
-   "fieldname": "table_bdwa",
-   "fieldtype": "Table",
-   "options": "Entitas"
-  },
-  {
-   "fieldname": "pengangkut_tab",
-   "fieldtype": "Tab Break",
-   "label": "Pengangkut"
-  },
-  {
-   "fieldname": "table_qdlt",
-   "fieldtype": "Table",
-   "options": "Pengangkut"
-  },
-  {
-   "fieldname": "kemasan_dan_peti_kemas_tab",
-   "fieldtype": "Tab Break",
-   "label": "Kemasan dan Peti Kemas"
-  },
-  {
-   "fieldname": "column_break_twbd",
-   "fieldtype": "Column Break",
-   "label": "Peti Kemas"
-  },
-  {
-   "fieldname": "table_tmah",
-   "fieldtype": "Table",
-   "options": "Kemasan"
-  },
-  {
-   "fieldname": "kemasan_column",
-   "fieldtype": "Column Break",
-   "label": "Kemasan"
-  },
-  {
-   "fieldname": "table_zjrd",
-   "fieldtype": "Table",
-   "options": "Kontainer"
-  },
-  {
-   "fieldname": "transaksi_tab",
-   "fieldtype": "Tab Break",
-   "label": "Transaksi"
-  },
-  {
-   "fieldname": "harga_column",
-   "fieldtype": "Column Break",
-   "label": "Harga"
-  },
-  {
-   "fieldname": "harga_penyerahan",
-   "fieldtype": "Float",
-   "label": "Harga Penyerahan / Harga Jual",
-   "non_negative": 1,
-   "precision": "2"
-  },
-  {
-   "fieldname": "nilai_jasa",
-   "fieldtype": "Float",
-   "label": "Nilai Jasa",
-   "precision": "2"
-  },
-  {
-   "fieldname": "uang_muka",
-   "fieldtype": "Float",
-   "label": "Uang Muka",
-   "precision": "2"
-  },
-  {
-   "fieldname": "biaya_pengurang",
-   "fieldtype": "Float",
-   "label": "Diskon",
-   "precision": "2"
-  },
-  {
-   "fieldname": "berat_column",
-   "fieldtype": "Column Break",
-   "label": "Berat"
-  },
-  {
-   "fieldname": "volume",
-   "fieldtype": "Float",
-   "label": "Volume (m3)",
-   "precision": "4"
-  },
-  {
-   "fieldname": "bruto",
-   "fieldtype": "Float",
-   "label": "Berat Kotor (KGM)",
-   "precision": "4"
-  },
-  {
-   "fieldname": "netto",
-   "fieldtype": "Float",
-   "label": "Berat Bersih (KGM)",
-   "precision": "4"
-  },
-  {
-   "fieldname": "barang_tab",
-   "fieldtype": "Tab Break",
-   "label": "Barang"
-  },
-  {
-   "fieldname": "pungutan_tab",
-   "fieldtype": "Tab Break",
-   "label": "Pungutan"
-  },
-  {
-   "fieldname": "pernyataan_tab",
-   "fieldtype": "Tab Break",
-   "label": "Pernyataan"
-  },
-  {
-   "fieldname": "section_break_lefs",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "tempat_dan_tanggal_column",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "kota_pernyataan",
-   "fieldtype": "Data",
-   "label": "Tempat",
-   "placeholder": "Kota pernyataan"
-  },
-  {
-   "fieldname": "tanggal_pernyataan",
-   "fieldtype": "Date",
-   "label": "Tanggal",
-   "placeholder": "Tanggal pernyataan"
-  },
-  {
-   "fieldname": "nama_column",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "nama_pernyataan",
-   "fieldtype": "Data",
-   "label": "Nama",
-   "placeholder": "nama pernyataan"
-  },
-  {
-   "fieldname": "jabatan_pernytaan",
-   "fieldtype": "Data",
-   "label": "Jabatan",
-   "placeholder": "Jabatan pernytaan"
-  },
-  {
-   "fieldname": "section_break_dwug",
-   "fieldtype": "Section Break"
-  },
-  {
-   "default": "0",
-   "description": "Dengan ini saya menyatakan bertanggung jawab atas kebenaran hal-hal yang diberitahukan dalam dokumen ini dan keabsahan dokumen pelengkap pabean yang menjadi dasar pembuatan dokumen ini",
-   "fieldname": "setuju",
-   "fieldtype": "Check",
-   "label": "Setuju"
-  },
-  {
-   "fieldname": "table_vguu",
-   "fieldtype": "Table",
-   "options": "Pungutan"
-  },
-  {
-   "fieldname": "table_wpnz",
-   "fieldtype": "Table",
-   "options": "Barang"
-  }
- ],
- "index_web_pages_for_search": 1,
- "links": [],
- "modified": "2025-07-18 11:34:25.532452",
- "modified_by": "Administrator",
- "module": "Beacukai",
- "name": "Dokumen Pabean",
- "naming_rule": "By script",
- "owner": "Administrator",
- "permissions": [
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
-  }
- ],
- "quick_entry": 1,
- "show_title_field_in_link": 1,
- "sort_field": "modified",
- "sort_order": "DESC",
- "states": [],
- "title_field": "nomor_aju",
- "track_changes": 1
+    "actions": [],
+    "creation": "2025-02-28 13:06:50.688350",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "header_tab",
+        "bctype",
+        "column_break_aidn",
+        "nomor_daftar",
+        "column_break_xrab",
+        "tanggal_daftar",
+        "section_break_djqo",
+        "pengajuan",
+        "nomor_aju",
+        "tanggal_aju",
+        "column_break_wzdr",
+        "kantor_pabean_head",
+        "kantor_pabean",
+        "column_break_ngvp",
+        "keterangan_lain",
+        "jenis_tpb",
+        "tujuan_pengiriman",
+        "entitas_tab",
+        "table_bdwa",
+        "dokumen",
+        "table_dmyp",
+        "pengangkut_tab",
+        "table_qdlt",
+        "kemasan_dan_peti_kemas_tab",
+        "kemasan_column",
+        "table_tmah",
+        "column_break_twbd",
+        "table_zjrd",
+        "transaksi_tab",
+        "harga_column",
+        "harga_penyerahan",
+        "nilai_jasa",
+        "uang_muka",
+        "biaya_pengurang",
+        "berat_column",
+        "volume",
+        "bruto",
+        "netto",
+        "barang_tab",
+        "barang_tree_html",
+        "table_wpnz",
+        "pungutan_tab",
+        "table_vguu",
+        "pernyataan_tab",
+        "section_break_lefs",
+        "tempat_dan_tanggal_column",
+        "kota_pernyataan",
+        "tanggal_pernyataan",
+        "nama_column",
+        "nama_pernyataan",
+        "jabatan_pernytaan",
+        "section_break_dwug",
+        "setuju"
+    ],
+    "fields": [
+        {
+            "fieldname": "bctype",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "label": "BC Type",
+            "options": "20\n23\n25\n261\n262\n27\n27IN\n30\n33\n40\n41",
+            "reqd": 1
+        },
+        {
+            "fieldname": "section_break_djqo",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "nomor_aju",
+            "fieldtype": "Data",
+            "in_list_view": 1,
+            "label": "Nomor Aju"
+        },
+        {
+            "default": "Today",
+            "fieldname": "tanggal_aju",
+            "fieldtype": "Date",
+            "in_list_view": 1,
+            "label": "Tanggal Aju",
+            "read_only": 1,
+            "reqd": 1
+        },
+        {
+            "fieldname": "column_break_wzdr",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "nomor_daftar",
+            "fieldtype": "Data",
+            "in_list_view": 1,
+            "label": "Nomor Daftar"
+        },
+        {
+            "fieldname": "tanggal_daftar",
+            "fieldtype": "Date",
+            "label": "Tanggal Daftar"
+        },
+        {
+            "fieldname": "header_tab",
+            "fieldtype": "Tab Break",
+            "label": "Header"
+        },
+        {
+            "fieldname": "column_break_aidn",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "column_break_xrab",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "pengajuan",
+            "fieldtype": "Heading",
+            "label": "Pengajuan"
+        },
+        {
+            "fieldname": "kantor_pabean_head",
+            "fieldtype": "Heading",
+            "label": "Kantor Pabean"
+        },
+        {
+            "fieldname": "kantor_pabean",
+            "fieldtype": "Link",
+            "label": "Kantor Pabean",
+            "options": "Refrensi Kantor Pabean"
+        },
+        {
+            "fieldname": "column_break_ngvp",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "keterangan_lain",
+            "fieldtype": "Heading",
+            "label": "Keterangan Lain"
+        },
+        {
+            "fieldname": "jenis_tpb",
+            "fieldtype": "Link",
+            "label": "Jenis TPB",
+            "options": "Jenis TPB"
+        },
+        {
+            "fieldname": "tujuan_pengiriman",
+            "fieldtype": "Link",
+            "label": "Tujuan Pengiriman",
+            "options": "Refrensi Tujuan Pengiriman"
+        },
+        {
+            "fieldname": "table_dmyp",
+            "fieldtype": "Table",
+            "options": "Dokumen"
+        },
+        {
+            "fieldname": "dokumen",
+            "fieldtype": "Tab Break",
+            "label": "Dokumen"
+        },
+        {
+            "fieldname": "entitas_tab",
+            "fieldtype": "Tab Break",
+            "label": "Entitas"
+        },
+        {
+            "fieldname": "table_bdwa",
+            "fieldtype": "Table",
+            "options": "Entitas"
+        },
+        {
+            "fieldname": "pengangkut_tab",
+            "fieldtype": "Tab Break",
+            "label": "Pengangkut"
+        },
+        {
+            "fieldname": "table_qdlt",
+            "fieldtype": "Table",
+            "options": "Pengangkut"
+        },
+        {
+            "fieldname": "kemasan_dan_peti_kemas_tab",
+            "fieldtype": "Tab Break",
+            "label": "Kemasan dan Peti Kemas"
+        },
+        {
+            "fieldname": "column_break_twbd",
+            "fieldtype": "Column Break",
+            "label": "Peti Kemas"
+        },
+        {
+            "fieldname": "table_tmah",
+            "fieldtype": "Table",
+            "options": "Kemasan"
+        },
+        {
+            "fieldname": "kemasan_column",
+            "fieldtype": "Column Break",
+            "label": "Kemasan"
+        },
+        {
+            "fieldname": "table_zjrd",
+            "fieldtype": "Table",
+            "options": "Kontainer"
+        },
+        {
+            "fieldname": "transaksi_tab",
+            "fieldtype": "Tab Break",
+            "label": "Transaksi"
+        },
+        {
+            "fieldname": "harga_column",
+            "fieldtype": "Column Break",
+            "label": "Harga"
+        },
+        {
+            "fieldname": "harga_penyerahan",
+            "fieldtype": "Float",
+            "label": "Harga Penyerahan / Harga Jual",
+            "non_negative": 1,
+            "precision": "2"
+        },
+        {
+            "fieldname": "nilai_jasa",
+            "fieldtype": "Float",
+            "label": "Nilai Jasa",
+            "precision": "2"
+        },
+        {
+            "fieldname": "uang_muka",
+            "fieldtype": "Float",
+            "label": "Uang Muka",
+            "precision": "2"
+        },
+        {
+            "fieldname": "biaya_pengurang",
+            "fieldtype": "Float",
+            "label": "Diskon",
+            "precision": "2"
+        },
+        {
+            "fieldname": "berat_column",
+            "fieldtype": "Column Break",
+            "label": "Berat"
+        },
+        {
+            "fieldname": "volume",
+            "fieldtype": "Float",
+            "label": "Volume (m3)",
+            "precision": "4"
+        },
+        {
+            "fieldname": "bruto",
+            "fieldtype": "Float",
+            "label": "Berat Kotor (KGM)",
+            "precision": "4"
+        },
+        {
+            "fieldname": "netto",
+            "fieldtype": "Float",
+            "label": "Berat Bersih (KGM)",
+            "precision": "4"
+        },
+        {
+            "fieldname": "barang_tab",
+            "fieldtype": "Tab Break",
+            "label": "Barang"
+        },
+        {
+            "fieldname": "pungutan_tab",
+            "fieldtype": "Tab Break",
+            "label": "Pungutan"
+        },
+        {
+            "fieldname": "pernyataan_tab",
+            "fieldtype": "Tab Break",
+            "label": "Pernyataan"
+        },
+        {
+            "fieldname": "section_break_lefs",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "tempat_dan_tanggal_column",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "kota_pernyataan",
+            "fieldtype": "Data",
+            "label": "Tempat",
+            "placeholder": "Kota pernyataan"
+        },
+        {
+            "fieldname": "tanggal_pernyataan",
+            "fieldtype": "Date",
+            "label": "Tanggal",
+            "placeholder": "Tanggal pernyataan"
+        },
+        {
+            "fieldname": "nama_column",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "nama_pernyataan",
+            "fieldtype": "Data",
+            "label": "Nama",
+            "placeholder": "nama pernyataan"
+        },
+        {
+            "fieldname": "jabatan_pernytaan",
+            "fieldtype": "Data",
+            "label": "Jabatan",
+            "placeholder": "Jabatan pernytaan"
+        },
+        {
+            "fieldname": "section_break_dwug",
+            "fieldtype": "Section Break"
+        },
+        {
+            "default": "0",
+            "description": "Dengan ini saya menyatakan bertanggung jawab atas kebenaran hal-hal yang diberitahukan dalam dokumen ini dan keabsahan dokumen pelengkap pabean yang menjadi dasar pembuatan dokumen ini",
+            "fieldname": "setuju",
+            "fieldtype": "Check",
+            "label": "Setuju"
+        },
+        {
+            "fieldname": "table_vguu",
+            "fieldtype": "Table",
+            "options": "Pungutan"
+        },
+        {
+            "fieldname": "barang_tree_html",
+            "fieldtype": "HTML",
+            "label": "Daftar Barang",
+            "options": ""
+        },
+        {
+            "fieldname": "table_wpnz",
+            "fieldtype": "Table",
+            "options": "Barang"
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "links": [],
+    "modified": "2025-07-18 11:34:25.532452",
+    "modified_by": "Administrator",
+    "module": "Beacukai",
+    "name": "Dokumen Pabean",
+    "naming_rule": "By script",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "quick_entry": 1,
+    "show_title_field_in_link": 1,
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "title_field": "nomor_aju",
+    "track_changes": 1
 }

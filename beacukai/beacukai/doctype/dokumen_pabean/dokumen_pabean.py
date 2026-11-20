@@ -3,25 +3,179 @@ import json
 from frappe.model.document import Document
 from frappe.utils import getdate, nowdate
 
+
+
 class DokumenPabean(Document):
     def autoname(self):
         self.name = self.nomor_aju = generate_nomor_aju(self, increment=True)
 
-    # def validate(self):
-    #     # Tambahkan entitas default jika belum ada
-    #     if not self.table_bdwa:
-    #         tambah_entitas_otomatis(self)
-    #     self.set_seri_dokumen()
-    #     self.set_seri_pengangkut()
-    
+    def before_save(self):
+        """Simpan daftar Barang lama sebelum child table diperbarui."""
+        self.flags.old_barang_names = []
 
-    # def set_seri_dokumen(self):
-    #     for i, row in enumerate(self.table_dmyp, start=1):
-    #         row.seri_dokumen = i
+        if not self.is_new() and self.name:
+            self.flags.old_barang_names = frappe.get_all(
+                "Barang",
+                filters={
+                    "parent": self.name,
+                    "parenttype": "Dokumen Pabean",
+                    "parentfield": "table_wpnz"
+                },
+                pluck="name"
+            )
 
-    # def set_seri_pengangkut(self):
-    #     for i, row in enumerate(self.table_qdlt, start=1):
-    #         row.seri_pengangkut = i
+    def on_update(self):
+        """Simpan nested Barang Tarif secara manual."""
+        self.save_nested_barang_tarif()
+
+    def onload(self):
+        """Muat nested Barang Tarif saat Dokumen Pabean dibuka."""
+        if not self.name:
+            return
+
+        for barang in self.get("table_wpnz") or []:
+            tarif_rows = frappe.get_all(
+                "Barang Tarif",
+                filters={
+                    "parent": barang.name,
+                    "parenttype": "Barang",
+                    "parentfield": "table_sblq"
+                },
+                fields=[
+                    "name",
+                    "idx",
+                    "seri_barang_tarif",
+                    "kode_pungutan",
+                    "kode_tarif",
+                    "tarif",
+                    "kode_fasilitas",
+                    "tarif_fasilitas",
+                    "nilai_bayar",
+                    "nilai_fasilitas",
+                    "nilai_sudah_di_lunasi",
+                    "kode_satuan",
+                    "jumlah_satuan",
+                    "seri_barang"
+                ],
+                order_by="idx asc"
+            )
+
+            for tarif in tarif_rows:
+                tarif["doctype"] = "Barang Tarif"
+                tarif["parent"] = barang.name
+                tarif["parenttype"] = "Barang"
+                tarif["parentfield"] = "table_sblq"
+
+            barang.table_sblq = tarif_rows
+
+    def save_nested_barang_tarif(self):
+        """Sinkronisasi nested child table Barang Tarif ke database."""
+
+        barang_rows = self.get("table_wpnz") or []
+
+        current_barang_names = [
+            row.name for row in barang_rows if row.name
+        ]
+
+        old_barang_names = getattr(
+            self.flags, "old_barang_names", []
+        )
+
+        all_barang_names = list(set(
+            old_barang_names + current_barang_names
+        ))
+
+        # Hapus tarif lama agar tidak terjadi duplikasi.
+        # Termasuk tarif milik Barang yang sudah dihapus.
+        if all_barang_names:
+            placeholders = ", ".join(["%s"] * len(all_barang_names))
+
+            frappe.db.sql(
+                f"""
+                    DELETE FROM `tabBarang Tarif`
+                    WHERE parenttype = 'Barang'
+                      AND parentfield = 'table_sblq'
+                      AND parent IN ({placeholders})
+                """,
+                tuple(all_barang_names)
+            )
+
+        fields = [
+            "seri_barang_tarif",
+            "kode_pungutan",
+            "kode_tarif",
+            "tarif",
+            "kode_fasilitas",
+            "tarif_fasilitas",
+            "nilai_bayar",
+            "nilai_fasilitas",
+            "nilai_sudah_di_lunasi",
+            "kode_satuan",
+            "jumlah_satuan",
+            "seri_barang"
+        ]
+
+        columns = [
+            "name",
+            "creation",
+            "modified",
+            "modified_by",
+            "owner",
+            "docstatus",
+            "idx",
+            "parent",
+            "parenttype",
+            "parentfield"
+        ] + fields
+
+        column_sql = ", ".join(f"`{field}`" for field in columns)
+        value_sql = ", ".join(["%s"] * len(columns))
+
+        now = frappe.utils.now_datetime()
+        user = frappe.session.user
+
+        for barang in barang_rows:
+            tarif_rows = barang.get("table_sblq") or []
+
+            for idx, tarif in enumerate(tarif_rows, start=1):
+                values = [
+                    tarif.get("name") or frappe.generate_hash(length=10),
+                    now,
+                    now,
+                    user,
+                    user,
+                    0,
+                    idx,
+                    barang.name,
+                    "Barang",
+                    "table_sblq"
+                ]
+
+                for field in fields:
+                    value = tarif.get(field)
+
+                    if field in (
+                        "seri_barang_tarif",
+                        "seri_barang",
+                        "tarif",
+                        "tarif_fasilitas",
+                        "nilai_bayar",
+                        "nilai_fasilitas",
+                        "nilai_sudah_di_lunasi",
+                        "jumlah_satuan"
+                    ):
+                        value = value or 0
+
+                    values.append(value)
+
+                frappe.db.sql(
+                    f"""
+                        INSERT INTO `tabBarang Tarif`
+                        ({column_sql})
+                        VALUES ({value_sql})
+                    """,
+                    tuple(values)
+                )
 
 @frappe.whitelist()
 def generate_nomor_aju(doc, increment=False):
@@ -92,3 +246,54 @@ def generate_nomor_aju_api(bctype, tanggal_aju):
 #         ent.no_ijin_entitas = settings.skep_no
 #         ent.tanggal_ijin_entitas = settings.skep_date
 #         seri += 1
+
+@frappe.whitelist()
+def get_barang_tarif(parent):
+    if not frappe.has_permission(
+        "Dokumen Pabean",
+        "read",
+        parent
+    ):
+        frappe.throw("Tidak memiliki izin membaca dokumen.")
+
+    barang_rows = frappe.get_all(
+        "Barang",
+        filters={
+            "parent": parent,
+            "parenttype": "Dokumen Pabean",
+            "parentfield": "table_wpnz"
+        },
+        fields=["name"],
+        order_by="idx asc"
+    )
+
+    result = {}
+
+    for barang in barang_rows:
+        result[barang.name] = frappe.get_all(
+            "Barang Tarif",
+            filters={
+                "parent": barang.name,
+                "parenttype": "Barang",
+                "parentfield": "table_sblq"
+            },
+            fields=[
+                "name",
+                "idx",
+                "seri_barang_tarif",
+                "kode_pungutan",
+                "kode_tarif",
+                "tarif",
+                "kode_fasilitas",
+                "tarif_fasilitas",
+                "nilai_bayar",
+                "nilai_fasilitas",
+                "nilai_sudah_di_lunasi",
+                "kode_satuan",
+                "jumlah_satuan",
+                "seri_barang"
+            ],
+            order_by="idx asc"
+        )
+
+    return result

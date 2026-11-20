@@ -155,7 +155,7 @@ function loadTabulatorTable(data = []) {
                     ]
                 },
                 {
-                    title: "Bukti Penerimaan Barang",
+                    title: "Bukti Pengeluaran Barang",
                     columns: [
                         { title: "No", field: "name", widthGrow: 1.5, headerFilter: "input" },
                         { title: "Tanggal", field: "tglTrans", sorter: "date", width: 120, headerFilter: "input" }
@@ -164,7 +164,7 @@ function loadTabulatorTable(data = []) {
                 {
                     title: "",
                     columns: [
-                        { title: "Penerima Barang", field: "customer_name", width: 120, headerFilter: "input" },
+                        { title: "Pengirim Barang", field: "customer_name", width: 120, headerFilter: "input" },
                         { title: "Kode Barang", field: "KdBrg", width: 120, headerFilter: "input" },
                         { title: "Nama Barang", field: "item_name", width: 120, headerFilter: "input" },
                         { title: "Satuan Barang", field: "uom", width: 100},

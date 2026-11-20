@@ -11,15 +11,15 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "beacukai",
-# 		"logo": "/assets/beacukai/logo.png",
-# 		"title": "Beacukai",
-# 		"route": "/beacukai",
-# 		"has_permission": "beacukai.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "beacukai",
+		# "logo": "/assets/beacukai/logo.png",
+		"title": "Beacukai",
+		"route": "/desk/beacukai",
+		"has_permission": "beacukai.beacukai.permission.has_app_permission"
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -44,10 +44,20 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+    "Dokumen Pabean": [
+        "beacukai/doctype/barang/barang_common.js",
+        "beacukai/doctype/barang/bc/bc40.js",
+        "beacukai/doctype/barang/barang.js"
+    ]
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
+app_include_js = [
+	"listview_id_first.bundle.js",
+]
 # Svg Icons
 # ------------------
 # include app icons in desk

@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2025-07-18 11:24:23.133667",
+ "creation": "2025-07-18 11:01:04.999983",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -16,105 +16,157 @@
   "tipe",
   "spesifikasi_lain",
   "section_break_nqpv",
-  "jumlah_berat",
+  "jumlah",
+  "kode_satuan_barang",
   "column_break_neki",
-  "harga",
+  "jumlah_kemasan",
+  "jenis_kemasan",
+  "netto",
   "section_break_vmpl",
+  "harga_penyerahan",
+  "diskon",
+  "nilai_jasa",
+  "volume",
   "table_sblq"
  ],
  "fields": [
-  {
-   "fieldname": "seri_barang",
-   "fieldtype": "Int",
-   "label": "Seri Barang"
-  },
-  {
-   "fieldname": "hscode",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "HSCode",
-   "reqd": 1
-  },
-  {
-   "fieldname": "kode_barang",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Kode Barang",
-   "reqd": 1
-  },
-  {
-   "fieldname": "uraian_barang",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Uraian Barang",
-   "length": 250,
-   "reqd": 1
-  },
-  {
-   "default": "-",
-   "fieldname": "merk",
-   "fieldtype": "Data",
-   "label": "Merk"
-  },
-  {
-   "default": "-",
-   "fieldname": "ukuran",
-   "fieldtype": "Data",
-   "label": "Ukuran"
-  },
-  {
-   "default": "-",
-   "fieldname": "tipe",
-   "fieldtype": "Data",
-   "label": "Tipe"
-  },
-  {
-   "default": "-",
-   "fieldname": "spesifikasi_lain",
-   "fieldtype": "Data",
-   "label": "Spesifikasi Lain"
-  },
   {
    "fieldname": "detail_barang_section",
    "fieldtype": "Section Break",
    "label": "Detail Barang"
   },
   {
+   "fieldname": "seri_barang",
+   "fieldtype": "Int",
+   "label": "Seri Barang",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hscode",
+   "fieldtype": "Data",
+   "label": "HS Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kode_barang",
+   "fieldtype": "Data",
+   "label": "Kode Barang",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uraian_barang",
+   "fieldtype": "Data",
+   "label": "Uraian Barang",
+   "length": 250,
+   "reqd": 1
+  },
+  {
    "fieldname": "column_break_czml",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "section_break_nqpv",
-   "fieldtype": "Section Break"
+   "fieldname": "merk",
+   "fieldtype": "Data",
+   "label": "Merk",
+   "default": "-"
   },
   {
-   "fieldname": "jumlah_berat",
-   "fieldtype": "Heading",
-   "label": "Jumlah Berat"
+   "fieldname": "ukuran",
+   "fieldtype": "Data",
+   "label": "Ukuran",
+   "default": "-"
+  },
+  {
+   "fieldname": "tipe",
+   "fieldtype": "Data",
+   "label": "Tipe",
+   "default": "-"
+  },
+  {
+   "fieldname": "spesifikasi_lain",
+   "fieldtype": "Data",
+   "label": "Spesifikasi Lain",
+   "default": "-"
+  },
+  {
+   "fieldname": "section_break_nqpv",
+   "fieldtype": "Section Break",
+   "label": "Jumlah dan Satuan"
+  },
+  {
+   "fieldname": "jumlah",
+   "fieldtype": "Float",
+   "label": "Jumlah Satuan",
+   "precision": "4"
+  },
+  {
+   "fieldname": "kode_satuan_barang",
+   "fieldtype": "Link",
+   "label": "Kode Satuan Barang",
+   "options": "Refrensi Satuan Barang"
   },
   {
    "fieldname": "column_break_neki",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "harga",
-   "fieldtype": "Heading",
-   "label": "Harga"
+   "fieldname": "jumlah_kemasan",
+   "fieldtype": "Float",
+   "label": "Jumlah Kemasan",
+   "precision": "4"
+  },
+  {
+   "fieldname": "jenis_kemasan",
+   "fieldtype": "Link",
+   "label": "Jenis Kemasan",
+   "options": "Refrensi Jenis Kemasan"
+  },
+  {
+   "fieldname": "netto",
+   "fieldtype": "Float",
+   "label": "Netto",
+   "precision": "4"
   },
   {
    "fieldname": "section_break_vmpl",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "label": "Nilai Barang"
+  },
+  {
+   "fieldname": "harga_penyerahan",
+   "fieldtype": "Currency",
+   "label": "Harga Penyerahan",
+   "precision": "2"
+  },
+  {
+   "fieldname": "diskon",
+   "fieldtype": "Currency",
+   "label": "Diskon",
+   "precision": "2"
+  },
+  {
+   "fieldname": "nilai_jasa",
+   "fieldtype": "Currency",
+   "label": "Nilai Jasa",
+   "precision": "2"
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume",
+   "precision": "4"
   },
   {
    "fieldname": "table_sblq",
    "fieldtype": "Table",
+   "label": "Barang Tarif",
    "options": "Barang Tarif"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-07-18 13:59:20.772480",
+ "modified": "2026-11-09 14:27:00.000000",
  "modified_by": "Administrator",
  "module": "Beacukai",
  "name": "Barang",
