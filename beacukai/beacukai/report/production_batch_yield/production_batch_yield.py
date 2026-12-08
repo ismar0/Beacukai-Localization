@@ -7,9 +7,46 @@ AFALAN_ROOTS = ("Persediaan Afalan",)
 KG_UOM_NAMES = {"kg", "kgs", "kgm", "kilogram", "kilograms"}
 
 
+# def execute(filters=None):
+# 	filters = frappe._dict(filters or {})
+# 	columns = get_columns()
+# 	data = get_data(filters)
+# 	# (columns, data, message, chart, summary, tree_view)
+# 	return columns, data, None, None, None, 1
+
+def parse_selected_columns(raw_columns):
+	"""Normalisasi nilai filter columns (bisa list, tuple, atau string koma) menjadi list fieldname."""
+	if not raw_columns:
+		return []
+	if isinstance(raw_columns, str):
+		return [c.strip() for c in raw_columns.split(",") if c.strip()]
+	if isinstance(raw_columns, (list, tuple, set)):
+		result = []
+		for item in raw_columns:
+			if isinstance(item, dict) and item.get("value"):
+				result.append(str(item["value"]).strip())
+			elif item:
+				result.append(str(item).strip())
+		return result
+	return []
+
+
+def filter_columns(all_columns, filters):
+	selected = parse_selected_columns(filters.get("columns"))
+	if not selected:
+		return all_columns
+
+	selected_set = set(selected)
+	# Selalu sertakan item_label sebagai penanda struktur master-detail
+	selected_set.add("item_label")
+
+	filtered = [c for c in all_columns if c.get("fieldname") in selected_set]
+	return filtered or all_columns
+
+
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
-	columns = get_columns()
+	columns = filter_columns(get_columns(), filters)
 	data = get_data(filters)
 	# (columns, data, message, chart, summary, tree_view)
 	return columns, data, None, None, None, 1
@@ -72,6 +109,12 @@ def get_columns():
 			"fieldname": "afalan_yield_pct",
 			"fieldtype": "Percent",
 			"width": 125,
+		},
+		{
+			"label": "KG Conv Status",
+			"fieldname": "kg_conv_status",
+			"fieldtype": "Data",
+			"width": 160,
 		},
 		{
 			"label": "Detail Qty",
@@ -174,21 +217,21 @@ def get_kg_conversion_map(item_codes):
 	return conv_map
 
 
-def to_kg(qty, uom, item_code, kg_conv_map):
-	"""Konversi qty pada satuan uom ke Kg jika uom sudah Kg atau item punya konversi Kg."""
+def to_kg_with_status(qty, uom, item_code, kg_conv_map):
+	"""Konversi qty pada satuan uom ke Kg; kembalikan (kg_val, missing_conv)."""
 	q = float(qty or 0.0)
 	if not q:
-		return 0.0
+		return 0.0, False
 
 	uom_clean = (uom or "").strip().lower()
 	if uom_clean in KG_UOM_NAMES:
-		return q
+		return q, False
 
 	factor = kg_conv_map.get(item_code)
 	if factor:
-		return q * float(factor)
+		return q * float(factor), False
 
-	return 0.0
+	return 0.0, True
 
 
 def get_data(filters):
@@ -274,16 +317,23 @@ def get_data(filters):
 
 		total_fg_in_se = sum(item[2] for item in fg_list) or 1.0
 
-		se_yield_raw_kg = sum(
-			to_kg(q, r.uom, r.item_code, kg_conv_map)
-			for r, q in bucket["all_raw"]
-			if r.item_group in raw_yield_groups
-		)
-		se_afalan_kg = sum(
-			to_kg(q, r.uom, r.item_code, kg_conv_map)
-			for r, q in bucket["all_afalan"]
-			if r.item_group in afalan_groups
-		)
+		se_yield_raw_kg = 0.0
+		se_missing_raw_conv = False
+		for r, q in bucket["all_raw"]:
+			if r.item_group in raw_yield_groups:
+				val_kg, missing = to_kg_with_status(q, r.uom, r.item_code, kg_conv_map)
+				se_yield_raw_kg += val_kg
+				if missing:
+					se_missing_raw_conv = True
+
+		se_afalan_kg = 0.0
+		se_missing_afalan_conv = False
+		for r, q in bucket["all_afalan"]:
+			if r.item_group in afalan_groups:
+				val_kg, missing = to_kg_with_status(q, r.uom, r.item_code, kg_conv_map)
+				se_afalan_kg += val_kg
+				if missing:
+					se_missing_afalan_conv = True
 
 		for fg_row, fg_batch, fg_qty in fg_list:
 			if filters.get("fg_item") and fg_row.item_code != filters["fg_item"]:
@@ -292,7 +342,9 @@ def get_data(filters):
 				continue
 
 			share = (fg_qty / total_fg_in_se) if len(fg_list) > 1 else 1.0
-			fg_kg = to_kg(fg_qty, fg_row.uom, fg_row.item_code, kg_conv_map)
+			fg_kg, fg_missing_conv = to_kg_with_status(
+				fg_qty, fg_row.uom, fg_row.item_code, kg_conv_map
+			)
 
 			m_key = (fg_row.item_code, fg_batch)
 			if m_key not in masters:
@@ -305,6 +357,9 @@ def get_data(filters):
 					"fg_kg": 0.0,
 					"raw_kg": 0.0,
 					"afalan_kg": 0.0,
+					"missing_fg_conv": False,
+					"missing_raw_conv": False,
+					"missing_afalan_conv": False,
 					"details": [],
 				}
 
@@ -312,14 +367,22 @@ def get_data(filters):
 			masters[m_key]["fg_kg"] += fg_kg
 			masters[m_key]["raw_kg"] += se_yield_raw_kg * share
 			masters[m_key]["afalan_kg"] += se_afalan_kg * share
+			if fg_missing_conv:
+				masters[m_key]["missing_fg_conv"] = True
+			if se_missing_raw_conv:
+				masters[m_key]["missing_raw_conv"] = True
+			if se_missing_afalan_conv:
+				masters[m_key]["missing_afalan_conv"] = True
 
 			for rm_row, rm_qty in bucket["all_raw"]:
+				_, rm_missing = to_kg_with_status(rm_qty, rm_row.uom, rm_row.item_code, kg_conv_map)
 				masters[m_key]["details"].append(
 					{
 						"item_label": f"RAW | {rm_row.item_code} - {rm_row.item_name or rm_row.item_code}",
 						"batch_no": rm_row.batch_no or "",
 						"uom": rm_row.uom or "",
 						"detail_qty": rm_qty * share,
+						"kg_conv_status": "Cek Konv KG" if rm_missing else "",
 						"stock_entry": se_name,
 						"posting_date": fg_row.posting_date,
 						"work_order": fg_row.work_order,
@@ -327,12 +390,14 @@ def get_data(filters):
 				)
 
 			for af_row, af_qty in bucket["all_afalan"]:
+				_, af_missing = to_kg_with_status(af_qty, af_row.uom, af_row.item_code, kg_conv_map)
 				masters[m_key]["details"].append(
 					{
 						"item_label": f"AFALAN | {af_row.item_code} - {af_row.item_name or af_row.item_code}",
 						"batch_no": af_row.batch_no or "",
 						"uom": af_row.uom or "",
 						"detail_qty": af_qty * share,
+						"kg_conv_status": "Cek Konv KG" if af_missing else "",
 						"stock_entry": se_name,
 						"posting_date": fg_row.posting_date,
 						"work_order": fg_row.work_order,
@@ -348,6 +413,15 @@ def get_data(filters):
 		yield_pct = (fg_kg / raw_kg * 100.0) if raw_kg else 0.0
 		afalan_yield_pct = (af_kg / raw_kg * 100.0) if raw_kg else 0.0
 
+		missing_parts = []
+		if m["missing_fg_conv"]:
+			missing_parts.append("FG")
+		if m["missing_raw_conv"]:
+			missing_parts.append("Raw")
+		if m["missing_afalan_conv"]:
+			missing_parts.append("Afalan")
+		master_status = f"Cek Konv KG: {', '.join(missing_parts)}" if missing_parts else "OK"
+
 		output.append(
 			{
 				"item_label": f"{m['item_code']} - {m['item_name']}",
@@ -359,6 +433,7 @@ def get_data(filters):
 				"afalan_kg": af_kg,
 				"yield_pct": yield_pct,
 				"afalan_yield_pct": afalan_yield_pct,
+				"kg_conv_status": master_status,
 				"detail_qty": None,
 				"stock_entry": None,
 				"posting_date": None,
@@ -379,6 +454,7 @@ def get_data(filters):
 					"afalan_kg": None,
 					"yield_pct": None,
 					"afalan_yield_pct": None,
+					"kg_conv_status": d["kg_conv_status"],
 					"detail_qty": d["detail_qty"],
 					"stock_entry": d["stock_entry"],
 					"posting_date": d["posting_date"],
