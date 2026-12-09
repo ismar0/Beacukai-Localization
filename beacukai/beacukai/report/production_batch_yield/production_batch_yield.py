@@ -378,7 +378,7 @@ def get_data(filters):
 				_, rm_missing = to_kg_with_status(rm_qty, rm_row.uom, rm_row.item_code, kg_conv_map)
 				masters[m_key]["details"].append(
 					{
-						"item_label": f"RAW | {rm_row.item_code} - {rm_row.item_name or rm_row.item_code}",
+						"item_label": f"{rm_row.item_code} - {rm_row.item_name or rm_row.item_code}",
 						"batch_no": rm_row.batch_no or "",
 						"uom": rm_row.uom or "",
 						"detail_qty": rm_qty * share,
